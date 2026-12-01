@@ -1,0 +1,21 @@
+# secrets
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+.env
+*.vault
+vault_pass*
+
+# python
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# ansible
+*.retry
+.ansible/
+
+# misc
+.DS_Store
