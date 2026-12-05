@@ -1,0 +1,13 @@
+---
+- name: Create New Users for New Servers
+  become: true
+  hosts: linux
+  vars:
+   port0: None
+  tasks:   
+   - name: Create User Account
+     ansible.builtin.user:
+        name: {ansible_user}
+        groups: {sudo}
+        append: False
+        shell: bin/bash

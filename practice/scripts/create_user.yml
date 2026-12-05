@@ -1,0 +1,6 @@
+---
+- name: Create User for new servers
+  become: true
+  hosts: linux
+  vars:
+   port10: None

@@ -1,0 +1,1011 @@
+{
+    "_meta": {
+        "hostvars": {
+            "192.0.2.10": {
+                "admin_email": "ops@example.com",
+                "ansible_python_interpreter": "/usr/bin/python3",
+                "ansible_user": "root",
+                "ntp_server": "ntp.example.com",
+                "timezone": "America/Toronto"
+            },
+            "2001:db8::10": {
+                "admin_email": "ops@example.com",
+                "ansible_python_interpreter": "/usr/bin/python3",
+                "ansible_user": "ipv6user",
+                "ntp_server": "ntp.example.com",
+                "timezone": "America/Toronto"
+            },
+            "alertmanager": {
+                "admin_email": "ops@example.com",
+                "ansible_host": "10.40.0.7",
+                "ansible_python_interpreter": "/usr/bin/python3",
+                "backup_enabled": "true",
+                "env": "production",
+                "monitoring_enabled": "true",
+                "ntp_server": "ntp.example.com",
+                "timezone": "America/Toronto"
+            },
+            "bastion1": {
+                "admin_email": "ops@example.com",
+                "ansible_host": "203.0.113.5",
+                "ansible_python_interpreter": "/usr/bin/python3",
+                "ansible_ssh_private_key_file": "~/.ssh/bastion_key",
+                "ansible_user": "jumpuser",
+                "ntp_server": "ntp.example.com",
+                "timezone": "America/Toronto"
+            },
+            "db-analytics": {
+                "admin_email": "ops@example.com",
+                "ansible_become": "true",
+                "ansible_become_method": "sudo",
+                "ansible_host": "10.20.0.50",
+                "ansible_python_interpreter": "/usr/bin/python3",
+                "ansible_user": "dba",
+                "backup_dir": "/var/backups/postgres data",
+                "backup_enabled": "true",
+                "db_role": "analytics",
+                "env": "production",
+                "monitoring_enabled": "true",
+                "ntp_server": "ntp.example.com",
+                "pg_settings": "{max_connections:500,shared_buffers:4GB}",
+                "timezone": "America/Toronto"
+            },
+            "db-legacy.example.com": {
+                "admin_email": "ops@example.com",
+                "ansible_become": "true",
+                "ansible_become_method": "sudo",
+                "ansible_python_interpreter": "/usr/bin/python2.7",
+                "ansible_user": "dba",
+                "backup_dir": "/var/backups/postgres data",
+                "backup_enabled": "true",
+                "env": "production",
+                "monitoring_enabled": "true",
+                "ntp_server": "ntp.example.com",
+                "pg_version": 9,
+                "timezone": "America/Toronto"
+            },
+            "db-primary": {
+                "admin_email": "ops@example.com",
+                "ansible_become": "true",
+                "ansible_become_method": "sudo",
+                "ansible_host": "10.20.0.10",
+                "ansible_python_interpreter": "/usr/bin/python3",
+                "ansible_user": "dba",
+                "backup_dir": "/var/backups/postgres data",
+                "backup_enabled": "true",
+                "db_role": "primary",
+                "env": "production",
+                "monitoring_enabled": "true",
+                "ntp_server": "ntp.example.com",
+                "pg_version": 15,
+                "timezone": "America/Toronto"
+            },
+            "db-replica1": {
+                "admin_email": "ops@example.com",
+                "ansible_become": "true",
+                "ansible_become_method": "sudo",
+                "ansible_python_interpreter": "/usr/bin/python3",
+                "ansible_user": "dba",
+                "backup_dir": "/var/backups/postgres data",
+                "backup_enabled": "true",
+                "canary": "true",
+                "db_role": "replica",
+                "env": "production",
+                "monitoring_enabled": "true",
+                "ntp_server": "ntp.example.com",
+                "pg_version": 15,
+                "timezone": "America/Toronto"
+            },
+            "db-replica2": {
+                "admin_email": "ops@example.com",
+                "ansible_become": "true",
+                "ansible_become_method": "sudo",
+                "ansible_python_interpreter": "/usr/bin/python3",
+                "ansible_user": "dba",
+                "backup_dir": "/var/backups/postgres data",
+                "backup_enabled": "true",
+                "db_role": "replica",
+                "env": "production",
+                "monitoring_enabled": "true",
+                "ntp_server": "ntp.example.com",
+                "pg_version": 15,
+                "timezone": "America/Toronto"
+            },
+            "db-replica3": {
+                "admin_email": "ops@example.com",
+                "ansible_become": "true",
+                "ansible_become_method": "sudo",
+                "ansible_python_interpreter": "/usr/bin/python3",
+                "ansible_user": "dba",
+                "backup_dir": "/var/backups/postgres data",
+                "backup_enabled": "true",
+                "db_role": "replica",
+                "env": "production",
+                "monitoring_enabled": "true",
+                "ntp_server": "ntp.example.com",
+                "pg_version": 15,
+                "timezone": "America/Toronto"
+            },
+            "dev-box01.dev.example.com": {
+                "admin_email": "ops@example.com",
+                "ansible_python_interpreter": "/usr/bin/python3",
+                "env": "dev",
+                "monitoring_enabled": "false",
+                "ntp_server": "ntp.example.com",
+                "timezone": "America/Toronto"
+            },
+            "dev-box02.dev.example.com": {
+                "admin_email": "ops@example.com",
+                "ansible_python_interpreter": "/usr/bin/python3",
+                "env": "dev",
+                "monitoring_enabled": "false",
+                "ntp_server": "ntp.example.com",
+                "timezone": "America/Toronto"
+            },
+            "dev-box03.dev.example.com": {
+                "admin_email": "ops@example.com",
+                "ansible_python_interpreter": "/usr/bin/python3",
+                "env": "dev",
+                "monitoring_enabled": "false",
+                "ntp_server": "ntp.example.com",
+                "timezone": "America/Toronto"
+            },
+            "dev-box04.dev.example.com": {
+                "admin_email": "ops@example.com",
+                "ansible_python_interpreter": "/usr/bin/python3",
+                "env": "dev",
+                "monitoring_enabled": "false",
+                "ntp_server": "ntp.example.com",
+                "timezone": "America/Toronto"
+            },
+            "dev-box05.dev.example.com": {
+                "admin_email": "ops@example.com",
+                "ansible_python_interpreter": "/usr/bin/python3",
+                "env": "dev",
+                "monitoring_enabled": "false",
+                "ntp_server": "ntp.example.com",
+                "timezone": "America/Toronto"
+            },
+            "dev-docker": {
+                "admin_email": "ops@example.com",
+                "ansible_connection": "docker",
+                "ansible_host": "192.168.100.5",
+                "ansible_python_interpreter": "/usr/bin/python3",
+                "env": "dev",
+                "monitoring_enabled": "false",
+                "ntp_server": "ntp.example.com",
+                "timezone": "America/Toronto"
+            },
+            "elk1.example.com": {
+                "admin_email": "ops@example.com",
+                "ansible_python_interpreter": "/usr/bin/python3",
+                "backup_enabled": "true",
+                "env": "production",
+                "es_heap_size": "8g",
+                "monitoring_enabled": "true",
+                "ntp_server": "ntp.example.com",
+                "timezone": "America/Toronto"
+            },
+            "elk2.example.com": {
+                "admin_email": "ops@example.com",
+                "ansible_python_interpreter": "/usr/bin/python3",
+                "backup_enabled": "true",
+                "env": "production",
+                "es_heap_size": "8g",
+                "monitoring_enabled": "true",
+                "ntp_server": "ntp.example.com",
+                "timezone": "America/Toronto"
+            },
+            "elk3.example.com": {
+                "admin_email": "ops@example.com",
+                "ansible_python_interpreter": "/usr/bin/python3",
+                "backup_enabled": "true",
+                "env": "production",
+                "es_heap_size": "8g",
+                "monitoring_enabled": "true",
+                "ntp_server": "ntp.example.com",
+                "timezone": "America/Toronto"
+            },
+            "fw-edge1": {
+                "admin_email": "ops@example.com",
+                "ansible_connection": "ansible.netcommon.network_cli",
+                "ansible_host": "10.60.1.1",
+                "ansible_network_os": "paloaltonetworks.panos.panos",
+                "ansible_python_interpreter": "/usr/bin/python3",
+                "ansible_user": "netadmin",
+                "ntp_server": "ntp.example.com",
+                "timezone": "America/Toronto"
+            },
+            "fw-edge2": {
+                "admin_email": "ops@example.com",
+                "ansible_connection": "ansible.netcommon.network_cli",
+                "ansible_host": "10.60.1.2",
+                "ansible_network_os": "paloaltonetworks.panos.panos",
+                "ansible_python_interpreter": "/usr/bin/python3",
+                "ansible_user": "netadmin",
+                "ntp_server": "ntp.example.com",
+                "timezone": "America/Toronto"
+            },
+            "grafana": {
+                "admin_email": "ops@example.com",
+                "ansible_host": "10.40.0.6",
+                "ansible_python_interpreter": "/usr/bin/python3",
+                "backup_enabled": "true",
+                "env": "production",
+                "grafana_admin_user": "admin",
+                "monitoring_enabled": "true",
+                "ntp_server": "ntp.example.com",
+                "timezone": "America/Toronto"
+            },
+            "graylog": {
+                "admin_email": "ops@example.com",
+                "ansible_host": "10.40.0.30",
+                "ansible_python_interpreter": "/usr/bin/python3",
+                "backup_enabled": "true",
+                "env": "production",
+                "monitoring_enabled": "true",
+                "ntp_server": "ntp.example.com",
+                "timezone": "America/Toronto"
+            },
+            "lb-standby.example.com": {
+                "admin_email": "ops@example.com",
+                "ansible_python_interpreter": "/usr/bin/python3",
+                "backup_enabled": "true",
+                "env": "production",
+                "keepalived_priority": 90,
+                "monitoring_enabled": "true",
+                "ntp_server": "ntp.example.com",
+                "timezone": "America/Toronto"
+            },
+            "lb1.example.com": {
+                "admin_email": "ops@example.com",
+                "ansible_python_interpreter": "/usr/bin/python3",
+                "backup_enabled": "true",
+                "env": "production",
+                "keepalived_priority": 100,
+                "maintenance": "true",
+                "monitoring_enabled": "true",
+                "ntp_server": "ntp.example.com",
+                "timezone": "America/Toronto"
+            },
+            "lb2.example.com": {
+                "admin_email": "ops@example.com",
+                "ansible_python_interpreter": "/usr/bin/python3",
+                "backup_enabled": "true",
+                "env": "production",
+                "keepalived_priority": 100,
+                "monitoring_enabled": "true",
+                "ntp_server": "ntp.example.com",
+                "timezone": "America/Toronto"
+            },
+            "legacy-ftp": {
+                "admin_email": "ops@example.com",
+                "ansible_host": "192.0.2.11",
+                "ansible_port": 2222,
+                "ansible_python_interpreter": "/usr/bin/python3",
+                "ansible_user": "ftpadmin",
+                "ntp_server": "ntp.example.com",
+                "timezone": "America/Toronto"
+            },
+            "localhost": {
+                "admin_email": "ops@example.com",
+                "ansible_connection": "local",
+                "ansible_python_interpreter": "/usr/bin/python3",
+                "ntp_server": "ntp.example.com",
+                "timezone": "America/Toronto"
+            },
+            "memcached1": {
+                "admin_email": "ops@example.com",
+                "ansible_host": "10.30.0.20",
+                "ansible_python_interpreter": "/usr/bin/python3",
+                "backup_enabled": "true",
+                "env": "production",
+                "monitoring_enabled": "true",
+                "ntp_server": "ntp.example.com",
+                "timezone": "America/Toronto"
+            },
+            "primary-web": {
+                "admin_email": "ops@example.com",
+                "ansible_host": "10.10.1.5",
+                "ansible_port": 2200,
+                "ansible_python_interpreter": "/usr/bin/python3",
+                "ansible_user": "deploy",
+                "backup_enabled": "true",
+                "document_root": "/var/www/html",
+                "env": "production",
+                "http_port": 8081,
+                "https_port": 8443,
+                "monitoring_enabled": "true",
+                "nginx_workers": "auto",
+                "ntp_server": "ntp.example.com",
+                "timezone": "America/Toronto"
+            },
+            "prometheus": {
+                "admin_email": "ops@example.com",
+                "ansible_host": "10.40.0.5",
+                "ansible_python_interpreter": "/usr/bin/python3",
+                "backup_enabled": "true",
+                "env": "production",
+                "monitoring_enabled": "true",
+                "ntp_server": "ntp.example.com",
+                "timezone": "America/Toronto"
+            },
+            "redis-a.internal": {
+                "admin_email": "ops@example.com",
+                "ansible_host": "10.30.0.1",
+                "ansible_python_interpreter": "/usr/bin/python3",
+                "backup_enabled": "true",
+                "env": "production",
+                "monitoring_enabled": "true",
+                "ntp_server": "ntp.example.com",
+                "redis_port": 6379,
+                "timezone": "America/Toronto"
+            },
+            "redis-b.internal": {
+                "admin_email": "ops@example.com",
+                "ansible_host": "10.30.0.1",
+                "ansible_python_interpreter": "/usr/bin/python3",
+                "backup_enabled": "true",
+                "env": "production",
+                "monitoring_enabled": "true",
+                "ntp_server": "ntp.example.com",
+                "redis_port": 6379,
+                "timezone": "America/Toronto"
+            },
+            "redis-c.internal": {
+                "admin_email": "ops@example.com",
+                "ansible_host": "10.30.0.1",
+                "ansible_python_interpreter": "/usr/bin/python3",
+                "backup_enabled": "true",
+                "env": "production",
+                "monitoring_enabled": "true",
+                "ntp_server": "ntp.example.com",
+                "redis_port": 6379,
+                "timezone": "America/Toronto"
+            },
+            "secure-app1": {
+                "admin_email": "ops@example.com",
+                "ansible_host": "172.16.0.11",
+                "ansible_python_interpreter": "/usr/bin/python3",
+                "ansible_ssh_common_args": "-o ProxyJump=jumpuser@203.0.113.5 -o StrictHostKeyChecking=yes",
+                "ansible_user": "secops",
+                "ntp_server": "ntp.example.com",
+                "timezone": "America/Toronto"
+            },
+            "secure-app2": {
+                "admin_email": "ops@example.com",
+                "ansible_host": "172.16.0.12",
+                "ansible_python_interpreter": "/usr/bin/python3",
+                "ansible_ssh_common_args": "-o ProxyJump=jumpuser@203.0.113.5 -o StrictHostKeyChecking=yes",
+                "ansible_user": "secops",
+                "ntp_server": "ntp.example.com",
+                "timezone": "America/Toronto"
+            },
+            "secure-vault": {
+                "admin_email": "ops@example.com",
+                "ansible_host": "172.16.0.20",
+                "ansible_python_interpreter": "/usr/bin/python3",
+                "ansible_ssh_common_args": "-o ProxyJump=jumpuser@203.0.113.5 -o StrictHostKeyChecking=yes",
+                "ansible_user": "secops",
+                "ntp_server": "ntp.example.com",
+                "timezone": "America/Toronto"
+            },
+            "standalone-box.example.com": {
+                "admin_email": "ops@example.com",
+                "ansible_python_interpreter": "/usr/bin/python3",
+                "ntp_server": "ntp.example.com",
+                "timezone": "America/Toronto"
+            },
+            "stg-db1.staging.example.com": {
+                "admin_email": "ops@example.com",
+                "ansible_python_interpreter": "/usr/bin/python3",
+                "ansible_user": "stageuser",
+                "env": "staging",
+                "ntp_server": "ntp.example.com",
+                "timezone": "America/Toronto"
+            },
+            "stg-lb1.staging.example.com": {
+                "admin_email": "ops@example.com",
+                "ansible_python_interpreter": "/usr/bin/python3",
+                "ansible_user": "stageuser",
+                "env": "staging",
+                "ntp_server": "ntp.example.com",
+                "timezone": "America/Toronto"
+            },
+            "stg-web1.staging.example.com": {
+                "admin_email": "ops@example.com",
+                "ansible_python_interpreter": "/usr/bin/python3",
+                "ansible_user": "stageuser",
+                "env": "staging",
+                "ntp_server": "ntp.example.com",
+                "timezone": "America/Toronto"
+            },
+            "stg-web2.staging.example.com": {
+                "admin_email": "ops@example.com",
+                "ansible_python_interpreter": "/usr/bin/python3",
+                "ansible_user": "stageuser",
+                "env": "staging",
+                "ntp_server": "ntp.example.com",
+                "timezone": "America/Toronto"
+            },
+            "stg-web3.staging.example.com": {
+                "admin_email": "ops@example.com",
+                "ansible_python_interpreter": "/usr/bin/python3",
+                "ansible_user": "stageuser",
+                "env": "staging",
+                "ntp_server": "ntp.example.com",
+                "timezone": "America/Toronto"
+            },
+            "sw-core1": {
+                "admin_email": "ops@example.com",
+                "ansible_connection": "ansible.netcommon.network_cli",
+                "ansible_host": "10.60.0.1",
+                "ansible_network_os": "cisco.ios.ios",
+                "ansible_python_interpreter": "/usr/bin/python3",
+                "ansible_user": "netadmin",
+                "ntp_server": "ntp.example.com",
+                "timezone": "America/Toronto"
+            },
+            "sw-core2": {
+                "admin_email": "ops@example.com",
+                "ansible_connection": "ansible.netcommon.network_cli",
+                "ansible_host": "10.60.0.2",
+                "ansible_network_os": "cisco.ios.ios",
+                "ansible_python_interpreter": "/usr/bin/python3",
+                "ansible_user": "netadmin",
+                "ntp_server": "ntp.example.com",
+                "timezone": "America/Toronto"
+            },
+            "sw-edge01": {
+                "admin_email": "ops@example.com",
+                "ansible_connection": "ansible.netcommon.network_cli",
+                "ansible_network_os": "cisco.ios.ios",
+                "ansible_python_interpreter": "/usr/bin/python3",
+                "ansible_user": "netadmin",
+                "ntp_server": "ntp.example.com",
+                "timezone": "America/Toronto"
+            },
+            "sw-edge02": {
+                "admin_email": "ops@example.com",
+                "ansible_connection": "ansible.netcommon.network_cli",
+                "ansible_network_os": "cisco.ios.ios",
+                "ansible_python_interpreter": "/usr/bin/python3",
+                "ansible_user": "netadmin",
+                "ntp_server": "ntp.example.com",
+                "timezone": "America/Toronto"
+            },
+            "sw-edge03": {
+                "admin_email": "ops@example.com",
+                "ansible_connection": "ansible.netcommon.network_cli",
+                "ansible_network_os": "cisco.ios.ios",
+                "ansible_python_interpreter": "/usr/bin/python3",
+                "ansible_user": "netadmin",
+                "ntp_server": "ntp.example.com",
+                "timezone": "America/Toronto"
+            },
+            "sw-edge04": {
+                "admin_email": "ops@example.com",
+                "ansible_connection": "ansible.netcommon.network_cli",
+                "ansible_network_os": "cisco.ios.ios",
+                "ansible_python_interpreter": "/usr/bin/python3",
+                "ansible_user": "netadmin",
+                "ntp_server": "ntp.example.com",
+                "timezone": "America/Toronto"
+            },
+            "web-eu-a.example.com": {
+                "admin_email": "ops@example.com",
+                "ansible_python_interpreter": "/usr/bin/python3",
+                "ansible_user": "deploy",
+                "backup_enabled": "true",
+                "document_root": "/var/www/html",
+                "env": "production",
+                "http_port": 8080,
+                "https_port": 8443,
+                "monitoring_enabled": "true",
+                "nginx_workers": "auto",
+                "ntp_server": "ntp.example.com",
+                "timezone": "America/Toronto"
+            },
+            "web-eu-b.example.com": {
+                "admin_email": "ops@example.com",
+                "ansible_python_interpreter": "/usr/bin/python3",
+                "ansible_user": "deploy",
+                "backup_enabled": "true",
+                "document_root": "/var/www/html",
+                "env": "production",
+                "http_port": 8080,
+                "https_port": 8443,
+                "monitoring_enabled": "true",
+                "nginx_workers": "auto",
+                "ntp_server": "ntp.example.com",
+                "timezone": "America/Toronto"
+            },
+            "web-eu-c.example.com": {
+                "admin_email": "ops@example.com",
+                "ansible_python_interpreter": "/usr/bin/python3",
+                "ansible_user": "deploy",
+                "backup_enabled": "true",
+                "document_root": "/var/www/html",
+                "env": "production",
+                "http_port": 8080,
+                "https_port": 8443,
+                "monitoring_enabled": "true",
+                "nginx_workers": "auto",
+                "ntp_server": "ntp.example.com",
+                "timezone": "America/Toronto"
+            },
+            "web-odd-1.example.com": {
+                "admin_email": "ops@example.com",
+                "ansible_python_interpreter": "/usr/bin/python3",
+                "ansible_user": "deploy",
+                "backup_enabled": "true",
+                "document_root": "/var/www/html",
+                "env": "production",
+                "http_port": 8080,
+                "https_port": 8443,
+                "monitoring_enabled": "true",
+                "nginx_workers": "auto",
+                "ntp_server": "ntp.example.com",
+                "timezone": "America/Toronto"
+            },
+            "web-odd-3.example.com": {
+                "admin_email": "ops@example.com",
+                "ansible_python_interpreter": "/usr/bin/python3",
+                "ansible_user": "deploy",
+                "backup_enabled": "true",
+                "document_root": "/var/www/html",
+                "env": "production",
+                "http_port": 8080,
+                "https_port": 8443,
+                "monitoring_enabled": "true",
+                "nginx_workers": "auto",
+                "ntp_server": "ntp.example.com",
+                "timezone": "America/Toronto"
+            },
+            "web-odd-5.example.com": {
+                "admin_email": "ops@example.com",
+                "ansible_python_interpreter": "/usr/bin/python3",
+                "ansible_user": "deploy",
+                "backup_enabled": "true",
+                "document_root": "/var/www/html",
+                "env": "production",
+                "http_port": 8080,
+                "https_port": 8443,
+                "monitoring_enabled": "true",
+                "nginx_workers": "auto",
+                "ntp_server": "ntp.example.com",
+                "timezone": "America/Toronto"
+            },
+            "web-odd-7.example.com": {
+                "admin_email": "ops@example.com",
+                "ansible_python_interpreter": "/usr/bin/python3",
+                "ansible_user": "deploy",
+                "backup_enabled": "true",
+                "document_root": "/var/www/html",
+                "env": "production",
+                "http_port": 8080,
+                "https_port": 8443,
+                "monitoring_enabled": "true",
+                "nginx_workers": "auto",
+                "ntp_server": "ntp.example.com",
+                "timezone": "America/Toronto"
+            },
+            "web-odd-9.example.com": {
+                "admin_email": "ops@example.com",
+                "ansible_python_interpreter": "/usr/bin/python3",
+                "ansible_user": "deploy",
+                "backup_enabled": "true",
+                "document_root": "/var/www/html",
+                "env": "production",
+                "http_port": 8080,
+                "https_port": 8443,
+                "monitoring_enabled": "true",
+                "nginx_workers": "auto",
+                "ntp_server": "ntp.example.com",
+                "timezone": "America/Toronto"
+            },
+            "web-special": {
+                "admin_email": "ops@example.com",
+                "ansible_host": "10.10.1.6",
+                "ansible_python_interpreter": "/usr/bin/python3",
+                "ansible_user": "deploy",
+                "backup_enabled": "true",
+                "document_root": "/var/www/html",
+                "env": "production",
+                "http_port": 8080,
+                "https_port": 8443,
+                "monitoring_enabled": "true",
+                "motd": "Welcome to the special server",
+                "nginx_workers": "auto",
+                "ntp_server": "ntp.example.com",
+                "timezone": "America/Toronto"
+            },
+            "web-tagged": {
+                "admin_email": "ops@example.com",
+                "ansible_host": "10.10.1.7",
+                "ansible_python_interpreter": "/usr/bin/python3",
+                "ansible_user": "deploy",
+                "backup_enabled": "true",
+                "document_root": "/var/www/html",
+                "env": "production",
+                "http_port": 8080,
+                "https_port": 8443,
+                "monitoring_enabled": "true",
+                "nginx_workers": "auto",
+                "ntp_server": "ntp.example.com",
+                "tags": "[frontend,public,tls]",
+                "timezone": "America/Toronto"
+            },
+            "web01.prod.example.com": {
+                "admin_email": "ops@example.com",
+                "ansible_python_interpreter": "/usr/bin/python3",
+                "ansible_user": "deploy",
+                "backup_enabled": "true",
+                "canary": "true",
+                "document_root": "/var/www/html",
+                "env": "production",
+                "http_port": 9090,
+                "https_port": 8443,
+                "monitoring_enabled": "true",
+                "nginx_workers": "auto",
+                "ntp_server": "ntp.example.com",
+                "timezone": "America/Toronto"
+            },
+            "web02.prod.example.com": {
+                "admin_email": "ops@example.com",
+                "ansible_python_interpreter": "/usr/bin/python3",
+                "ansible_user": "deploy",
+                "backup_enabled": "true",
+                "document_root": "/var/www/html",
+                "env": "production",
+                "http_port": 8080,
+                "https_port": 8443,
+                "monitoring_enabled": "true",
+                "nginx_workers": "auto",
+                "ntp_server": "ntp.example.com",
+                "timezone": "America/Toronto"
+            },
+            "web03.prod.example.com": {
+                "admin_email": "ops@example.com",
+                "ansible_python_interpreter": "/usr/bin/python3",
+                "ansible_user": "deploy",
+                "backup_enabled": "true",
+                "document_root": "/var/www/html",
+                "env": "production",
+                "http_port": 8080,
+                "https_port": 8443,
+                "maintenance": "true",
+                "monitoring_enabled": "true",
+                "nginx_workers": "auto",
+                "ntp_server": "ntp.example.com",
+                "timezone": "America/Toronto"
+            },
+            "web04.prod.example.com": {
+                "admin_email": "ops@example.com",
+                "ansible_python_interpreter": "/usr/bin/python3",
+                "ansible_user": "deploy",
+                "backup_enabled": "true",
+                "document_root": "/var/www/html",
+                "env": "production",
+                "http_port": 8080,
+                "https_port": 8443,
+                "monitoring_enabled": "true",
+                "nginx_workers": "auto",
+                "ntp_server": "ntp.example.com",
+                "timezone": "America/Toronto"
+            },
+            "web05.prod.example.com": {
+                "admin_email": "ops@example.com",
+                "ansible_python_interpreter": "/usr/bin/python3",
+                "ansible_user": "deploy",
+                "backup_enabled": "true",
+                "document_root": "/var/www/html",
+                "env": "production",
+                "http_port": 8080,
+                "https_port": 8443,
+                "monitoring_enabled": "true",
+                "nginx_workers": "auto",
+                "ntp_server": "ntp.example.com",
+                "timezone": "America/Toronto"
+            },
+            "web06.prod.example.com": {
+                "admin_email": "ops@example.com",
+                "ansible_python_interpreter": "/usr/bin/python3",
+                "ansible_user": "deploy",
+                "backup_enabled": "true",
+                "document_root": "/var/www/html",
+                "env": "production",
+                "http_port": 8080,
+                "https_port": 8443,
+                "monitoring_enabled": "true",
+                "nginx_workers": "auto",
+                "ntp_server": "ntp.example.com",
+                "timezone": "America/Toronto"
+            },
+            "web07.prod.example.com": {
+                "admin_email": "ops@example.com",
+                "ansible_python_interpreter": "/usr/bin/python3",
+                "ansible_user": "deploy",
+                "backup_enabled": "true",
+                "document_root": "/var/www/html",
+                "env": "production",
+                "http_port": 8080,
+                "https_port": 8443,
+                "monitoring_enabled": "true",
+                "nginx_workers": "auto",
+                "ntp_server": "ntp.example.com",
+                "timezone": "America/Toronto"
+            },
+            "web08.prod.example.com": {
+                "admin_email": "ops@example.com",
+                "ansible_python_interpreter": "/usr/bin/python3",
+                "ansible_user": "deploy",
+                "backup_enabled": "true",
+                "document_root": "/var/www/html",
+                "env": "production",
+                "http_port": 8080,
+                "https_port": 8443,
+                "monitoring_enabled": "true",
+                "nginx_workers": "auto",
+                "ntp_server": "ntp.example.com",
+                "timezone": "America/Toronto"
+            },
+            "win-ad01": {
+                "admin_email": "ops@example.com",
+                "ansible_connection": "winrm",
+                "ansible_host": "10.50.0.10",
+                "ansible_python_interpreter": "/usr/bin/python3",
+                "ansible_user": "Administrator",
+                "ansible_winrm_scheme": "https",
+                "ansible_winrm_server_cert_validation": "ignore",
+                "ansible_winrm_transport": "ntlm",
+                "ntp_server": "ntp.example.com",
+                "timezone": "America/Toronto"
+            },
+            "win-ad02": {
+                "admin_email": "ops@example.com",
+                "ansible_connection": "winrm",
+                "ansible_host": "10.50.0.11",
+                "ansible_python_interpreter": "/usr/bin/python3",
+                "ansible_user": "Administrator",
+                "ansible_winrm_scheme": "https",
+                "ansible_winrm_server_cert_validation": "ignore",
+                "ansible_winrm_transport": "ntlm",
+                "ntp_server": "ntp.example.com",
+                "timezone": "America/Toronto"
+            },
+            "win-file1": {
+                "admin_email": "ops@example.com",
+                "ansible_connection": "winrm",
+                "ansible_python_interpreter": "/usr/bin/python3",
+                "ansible_user": "fileadmin",
+                "ansible_winrm_scheme": "https",
+                "ansible_winrm_server_cert_validation": "ignore",
+                "ansible_winrm_transport": "ntlm",
+                "ntp_server": "ntp.example.com",
+                "timezone": "America/Toronto"
+            },
+            "win-file2": {
+                "admin_email": "ops@example.com",
+                "ansible_connection": "winrm",
+                "ansible_python_interpreter": "/usr/bin/python3",
+                "ansible_user": "fileadmin",
+                "ansible_winrm_scheme": "https",
+                "ansible_winrm_server_cert_validation": "ignore",
+                "ansible_winrm_transport": "ntlm",
+                "ntp_server": "ntp.example.com",
+                "timezone": "America/Toronto"
+            },
+            "win-sql": {
+                "admin_email": "ops@example.com",
+                "ansible_connection": "winrm",
+                "ansible_host": "10.50.0.30",
+                "ansible_port": 5986,
+                "ansible_python_interpreter": "/usr/bin/python3",
+                "ansible_user": "Administrator",
+                "ansible_winrm_scheme": "https",
+                "ansible_winrm_server_cert_validation": "ignore",
+                "ansible_winrm_transport": "ntlm",
+                "ntp_server": "ntp.example.com",
+                "timezone": "America/Toronto"
+            }
+        },
+        "profile": "inventory_legacy"
+    },
+    "all": {
+        "children": [
+            "ungrouped",
+            "control",
+            "spare",
+            "canary",
+            "maintenance_window",
+            "dc_global"
+        ]
+    },
+    "bastion": {
+        "hosts": [
+            "bastion1"
+        ]
+    },
+    "cache": {
+        "hosts": [
+            "redis-a.internal",
+            "redis-b.internal",
+            "redis-c.internal",
+            "memcached1"
+        ]
+    },
+    "canary": {
+        "hosts": [
+            "web01.prod.example.com",
+            "db-replica1"
+        ]
+    },
+    "control": {
+        "hosts": [
+            "localhost"
+        ]
+    },
+    "databases": {
+        "hosts": [
+            "db-primary",
+            "db-replica1",
+            "db-replica2",
+            "db-replica3",
+            "db-analytics",
+            "db-legacy.example.com"
+        ]
+    },
+    "dc_global": {
+        "children": [
+            "dc_toronto",
+            "dc_montreal",
+            "windows",
+            "network"
+        ]
+    },
+    "dc_montreal": {
+        "children": [
+            "staging",
+            "dev"
+        ]
+    },
+    "dc_toronto": {
+        "children": [
+            "production",
+            "bastion",
+            "private_net"
+        ]
+    },
+    "dev": {
+        "hosts": [
+            "dev-box01.dev.example.com",
+            "dev-box02.dev.example.com",
+            "dev-box03.dev.example.com",
+            "dev-box04.dev.example.com",
+            "dev-box05.dev.example.com",
+            "dev-docker"
+        ]
+    },
+    "firewalls": {
+        "hosts": [
+            "fw-edge1",
+            "fw-edge2"
+        ]
+    },
+    "loadbalancers": {
+        "hosts": [
+            "lb1.example.com",
+            "lb2.example.com",
+            "lb-standby.example.com"
+        ]
+    },
+    "logging": {
+        "hosts": [
+            "elk1.example.com",
+            "elk2.example.com",
+            "elk3.example.com",
+            "graylog"
+        ]
+    },
+    "maintenance_window": {
+        "hosts": [
+            "web03.prod.example.com",
+            "lb1.example.com"
+        ]
+    },
+    "monitoring": {
+        "hosts": [
+            "prometheus",
+            "grafana",
+            "alertmanager"
+        ]
+    },
+    "network": {
+        "children": [
+            "switches",
+            "firewalls"
+        ]
+    },
+    "private_net": {
+        "hosts": [
+            "secure-app1",
+            "secure-app2",
+            "secure-vault"
+        ]
+    },
+    "prod_apps": {
+        "children": [
+            "webservers",
+            "loadbalancers",
+            "cache"
+        ]
+    },
+    "production": {
+        "children": [
+            "prod_apps",
+            "databases",
+            "monitoring",
+            "logging"
+        ]
+    },
+    "staging": {
+        "hosts": [
+            "stg-web1.staging.example.com",
+            "stg-web2.staging.example.com",
+            "stg-web3.staging.example.com",
+            "stg-db1.staging.example.com",
+            "stg-lb1.staging.example.com"
+        ]
+    },
+    "switches": {
+        "hosts": [
+            "sw-core1",
+            "sw-core2",
+            "sw-edge01",
+            "sw-edge02",
+            "sw-edge03",
+            "sw-edge04"
+        ]
+    },
+    "ungrouped": {
+        "hosts": [
+            "standalone-box.example.com",
+            "192.0.2.10",
+            "legacy-ftp",
+            "2001:db8::10"
+        ]
+    },
+    "webservers": {
+        "hosts": [
+            "web01.prod.example.com",
+            "web02.prod.example.com",
+            "web03.prod.example.com",
+            "web04.prod.example.com",
+            "web05.prod.example.com",
+            "web06.prod.example.com",
+            "web07.prod.example.com",
+            "web08.prod.example.com",
+            "web-eu-a.example.com",
+            "web-eu-b.example.com",
+            "web-eu-c.example.com",
+            "web-odd-1.example.com",
+            "web-odd-3.example.com",
+            "web-odd-5.example.com",
+            "web-odd-7.example.com",
+            "web-odd-9.example.com",
+            "primary-web",
+            "web-special",
+            "web-tagged"
+        ]
+    },
+    "windows": {
+        "hosts": [
+            "win-ad01",
+            "win-ad02",
+            "win-file1",
+            "win-file2",
+            "win-sql"
+        ]
+    }
+}
