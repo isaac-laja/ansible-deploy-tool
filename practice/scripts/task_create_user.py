@@ -1,3 +1,9 @@
+test = "[list, of, hosts]"
+test = test.strip("[]")
+if "," in test:
+    test = test.split(",")
+    print(test)
+
 def create_user(file_path): 
     task_name = input("Task name: ")
     user_name = input("Username: ")

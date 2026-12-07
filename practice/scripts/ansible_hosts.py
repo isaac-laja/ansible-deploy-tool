@@ -1,13 +1,31 @@
 import subprocess
+import json
 
 def scan_host_file():
     inventory_list = subprocess.run(["ansible-inventory", "--list"], capture_output=True, text=True)
-    return inventory_list
+    hosts_list = json.loads(inventory_list.stdout)
+    print("Hosts in inventory:")
+    for i in hosts_list:
+        if i == "_meta": 
+            continue
+        else: 
+            print(i)
+    hosts_choice = input("Which hosts would you like to use? (comma separated): ")
+    return hosts_choice.split(",")
 
 
-def add_hosts(ansible_hosts, ansible_user, ansible_password):
+def add_hosts(file_path):
+    ansible_hosts = []
+    print("Please enter the new host information.")
+    ansible_num_hosts = input("Number of Hosts: ")
+    for i in range(int(ansible_num_hosts)):
+        host = input(f"Ansible Host {i + 1}: ")
+        ansible_hosts.append(host)
+        i = i + 1
+    ansible_user = input("Ansible User: ")
+    ansible_password = input("Ansible Password: ")  
     print("Adding hosts to inventory...")
-    with open(r"C:\Users\isaac\Documents\Ansible Tool/hosts.ini", "a") as f: 
+    with open(rf"{file_path}", "a") as f: 
         f.write("\n\n[linux]")
         for i in ansible_hosts: 
             f.write(f"\n{i}")
